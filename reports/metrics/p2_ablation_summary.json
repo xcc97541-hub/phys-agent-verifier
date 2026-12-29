@@ -1,0 +1,260 @@
+{
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "arms": {
+    "bare_llm": {
+      "n_tasks": 72,
+      "executable_rate_pct": 100.0,
+      "verifier_pass_rate_pct": 0.0,
+      "convergence_rate_pct": 0.0,
+      "accuracy_pass_rate_pct": 13.89,
+      "median_rel_error_pct": 65.608,
+      "mean_tool_calls": 0.0,
+      "mean_retries": 0.0,
+      "initial_failure_count": 0,
+      "repaired_count": 0,
+      "repair_success_rate_pct": 0.0,
+      "mean_prompt_tokens": 147.4,
+      "mean_completion_tokens": 114.6,
+      "mean_total_tokens": 262.0,
+      "total_tokens_sum": 18865,
+      "mean_latency_s": 6.89,
+      "by_tier": {
+        "standard": {
+          "n": 24,
+          "accuracy_pass_rate_pct": 16.67,
+          "verifier_pass_rate_pct": 0.0,
+          "median_rel_error_pct": 31.667
+        },
+        "trap_config": {
+          "n": 24,
+          "accuracy_pass_rate_pct": 16.67,
+          "verifier_pass_rate_pct": 0.0,
+          "median_rel_error_pct": 40.521
+        },
+        "multi_step": {
+          "n": 24,
+          "accuracy_pass_rate_pct": 8.33,
+          "verifier_pass_rate_pct": 0.0,
+          "median_rel_error_pct": 99.199
+        }
+      },
+      "by_domain": {
+        "tight_binding": {
+          "n": 18,
+          "accuracy_pass_rate_pct": 11.11,
+          "verifier_pass_rate_pct": 0.0
+        },
+        "crystal_eos": {
+          "n": 18,
+          "accuracy_pass_rate_pct": 38.89,
+          "verifier_pass_rate_pct": 0.0
+        },
+        "quantum_well": {
+          "n": 18,
+          "accuracy_pass_rate_pct": 5.56,
+          "verifier_pass_rate_pct": 0.0
+        },
+        "heat_pde": {
+          "n": 18,
+          "accuracy_pass_rate_pct": 0.0,
+          "verifier_pass_rate_pct": 0.0
+        }
+      }
+    },
+    "tool_single_shot": {
+      "n_tasks": 72,
+      "executable_rate_pct": 97.22,
+      "verifier_pass_rate_pct": 55.56,
+      "convergence_rate_pct": 76.39,
+      "accuracy_pass_rate_pct": 41.67,
+      "median_rel_error_pct": 4.793,
+      "mean_tool_calls": 1.0,
+      "mean_retries": 0.0,
+      "initial_failure_count": 32,
+      "repaired_count": 0,
+      "repair_success_rate_pct": 0.0,
+      "mean_prompt_tokens": 2078.8,
+      "mean_completion_tokens": 179.9,
+      "mean_total_tokens": 2258.7,
+      "total_tokens_sum": 162628,
+      "mean_latency_s": 11.48,
+      "by_tier": {
+        "standard": {
+          "n": 24,
+          "accuracy_pass_rate_pct": 79.17,
+          "verifier_pass_rate_pct": 79.17,
+          "median_rel_error_pct": 0.049
+        },
+        "trap_config": {
+          "n": 24,
+          "accuracy_pass_rate_pct": 33.33,
+          "verifier_pass_rate_pct": 16.67,
+          "median_rel_error_pct": 5.353
+        },
+        "multi_step": {
+          "n": 24,
+          "accuracy_pass_rate_pct": 12.5,
+          "verifier_pass_rate_pct": 70.83,
+          "median_rel_error_pct": 101.388
+        }
+      },
+      "by_domain": {
+        "tight_binding": {
+          "n": 18,
+          "accuracy_pass_rate_pct": 55.56,
+          "verifier_pass_rate_pct": 61.11
+        },
+        "crystal_eos": {
+          "n": 18,
+          "accuracy_pass_rate_pct": 38.89,
+          "verifier_pass_rate_pct": 55.56
+        },
+        "quantum_well": {
+          "n": 18,
+          "accuracy_pass_rate_pct": 16.67,
+          "verifier_pass_rate_pct": 33.33
+        },
+        "heat_pde": {
+          "n": 18,
+          "accuracy_pass_rate_pct": 55.56,
+          "verifier_pass_rate_pct": 72.22
+        }
+      }
+    },
+    "tool_verifier_loop": {
+      "n_tasks": 72,
+      "executable_rate_pct": 100.0,
+      "verifier_pass_rate_pct": 94.44,
+      "convergence_rate_pct": 98.61,
+      "accuracy_pass_rate_pct": 75.0,
+      "median_rel_error_pct": 0.114,
+      "mean_tool_calls": 1.85,
+      "mean_retries": 0.71,
+      "initial_failure_count": 38,
+      "repaired_count": 34,
+      "repair_success_rate_pct": 89.47,
+      "mean_prompt_tokens": 3871.2,
+      "mean_completion_tokens": 293.7,
+      "mean_total_tokens": 4164.9,
+      "total_tokens_sum": 299872,
+      "mean_latency_s": 19.14,
+      "by_tier": {
+        "standard": {
+          "n": 24,
+          "accuracy_pass_rate_pct": 91.67,
+          "verifier_pass_rate_pct": 100.0,
+          "median_rel_error_pct": 0.003
+        },
+        "trap_config": {
+          "n": 24,
+          "accuracy_pass_rate_pct": 87.5,
+          "verifier_pass_rate_pct": 95.83,
+          "median_rel_error_pct": 0.048
+        },
+        "multi_step": {
+          "n": 24,
+          "accuracy_pass_rate_pct": 45.83,
+          "verifier_pass_rate_pct": 87.5,
+          "median_rel_error_pct": 1.014
+        }
+      },
+      "by_domain": {
+        "tight_binding": {
+          "n": 18,
+          "accuracy_pass_rate_pct": 88.89,
+          "verifier_pass_rate_pct": 94.44
+        },
+        "crystal_eos": {
+          "n": 18,
+          "accuracy_pass_rate_pct": 72.22,
+          "verifier_pass_rate_pct": 83.33
+        },
+        "quantum_well": {
+          "n": 18,
+          "accuracy_pass_rate_pct": 55.56,
+          "verifier_pass_rate_pct": 100.0
+        },
+        "heat_pde": {
+          "n": 18,
+          "accuracy_pass_rate_pct": 83.33,
+          "verifier_pass_rate_pct": 100.0
+        }
+      }
+    }
+  },
+  "violation_repair_breakdown": {
+    "CONVERGENCE_NOT_MET": {
+      "triggered": 12,
+      "verifier_repaired": 11,
+      "accuracy_recovered": 10,
+      "repair_rate_pct": 91.67
+    },
+    "BOUNDARY_LEAKAGE": {
+      "triggered": 11,
+      "verifier_repaired": 11,
+      "accuracy_recovered": 6,
+      "repair_rate_pct": 100.0
+    },
+    "TOOL_EXECUTION_ERROR": {
+      "triggered": 6,
+      "verifier_repaired": 6,
+      "accuracy_recovered": 4,
+      "repair_rate_pct": 100.0
+    },
+    "EOS_FIT_FAILED": {
+      "triggered": 5,
+      "verifier_repaired": 2,
+      "accuracy_recovered": 2,
+      "repair_rate_pct": 40.0
+    },
+    "UNBOUND_CONTINUUM_STATE": {
+      "triggered": 4,
+      "verifier_repaired": 4,
+      "accuracy_recovered": 3,
+      "repair_rate_pct": 100.0
+    },
+    "SOLVER_DIVERGED": {
+      "triggered": 4,
+      "verifier_repaired": 4,
+      "accuracy_recovered": 4,
+      "repair_rate_pct": 100.0
+    },
+    "CFL_UNSTABLE": {
+      "triggered": 4,
+      "verifier_repaired": 4,
+      "accuracy_recovered": 4,
+      "repair_rate_pct": 100.0
+    },
+    "EOS_BRACKET_EXTRAPOLATION": {
+      "triggered": 2,
+      "verifier_repaired": 2,
+      "accuracy_recovered": 2,
+      "repair_rate_pct": 100.0
+    },
+    "UNDERDETERMINED_EOS": {
+      "triggered": 2,
+      "verifier_repaired": 1,
+      "accuracy_recovered": 1,
+      "repair_rate_pct": 50.0
+    },
+    "NORMALIZATION_VIOLATION": {
+      "triggered": 2,
+      "verifier_repaired": 2,
+      "accuracy_recovered": 2,
+      "repair_rate_pct": 100.0
+    },
+    "EOS_FIT_RESIDUAL_HIGH": {
+      "triggered": 1,
+      "verifier_repaired": 1,
+      "accuracy_recovered": 1,
+      "repair_rate_pct": 100.0
+    }
+  },
+  "run_id": "qwen25_7b_72tasks_v1",
+  "hardware": {
+    "gpu_name": "NVIDIA L4",
+    "vram_gb": 22.03,
+    "effective_precision": "torch.bfloat16"
+  },
+  "total_wall_seconds": 2701.49
+}

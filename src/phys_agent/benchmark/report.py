@@ -193,7 +193,7 @@ def generate_p2_figures(
     arms = summary["arms"]
 
     # --- Fig 1: Headline 3-Arm Metrics + Tier Breakdown ---
-    fig, axes = plt.subplots(1, 2, figsize=(12.2, 4.6))
+    fig, axes = plt.subplots(1, 2, figsize=(12.6, 5.0))
     metrics_keys = [
         ("executable_rate_pct", "Executable"),
         ("verifier_pass_rate_pct", "Verifier Pass"),
@@ -210,13 +210,12 @@ def generate_p2_figures(
         bars = axes[0].bar(x + (idx - 1) * w, vals, width=w, label=ARM_LABELS[arm], color=colors[idx])
         for b in bars:
             h = b.get_height()
-            axes[0].text(b.get_x() + b.get_width() / 2, h + 1.2, f"{h:.0f}%", ha="center", va="bottom", fontsize=7.5)
+            axes[0].text(b.get_x() + b.get_width() / 2, h + 1.4, f"{h:.0f}%", ha="center", va="bottom", fontsize=7.8)
     axes[0].set_xticks(x)
     axes[0].set_xticklabels([lbl for _, lbl in metrics_keys])
-    axes[0].set_ylim(0, 112)
+    axes[0].set_ylim(0, 114)
     axes[0].set_ylabel("Pass Rate (%)")
-    axes[0].set_title(f"3-Arm Ablation on 72 Physics Tasks ({summary['model_id']})")
-    axes[0].legend(frameon=False, fontsize=8, loc="upper left")
+    axes[0].set_title(f"3-Arm Ablation on 72 Physics Tasks ({summary['model_id']})", pad=10)
     axes[0].grid(axis="y", alpha=0.25)
 
     xt = np.arange(len(TIER_ORDER))
@@ -227,14 +226,16 @@ def generate_p2_figures(
         bars = axes[1].bar(xt + (idx - 1) * w, vals, width=w, label=ARM_LABELS[arm], color=colors[idx])
         for b in bars:
             h = b.get_height()
-            axes[1].text(b.get_x() + b.get_width() / 2, h + 1.2, f"{h:.0f}%", ha="center", va="bottom", fontsize=7.5)
+            axes[1].text(b.get_x() + b.get_width() / 2, h + 1.4, f"{h:.0f}%", ha="center", va="bottom", fontsize=7.8)
     axes[1].set_xticks(xt)
     axes[1].set_xticklabels(["Tier 1:\nStandard", "Tier 2:\nTrap Configs", "Tier 3:\nMulti-Step"])
-    axes[1].set_ylim(0, 112)
+    axes[1].set_ylim(0, 114)
     axes[1].set_ylabel("Numerical Accuracy Pass Rate (%)")
-    axes[1].set_title("Accuracy Pass Rate Stratified by Difficulty Tier")
+    axes[1].set_title("Accuracy Pass Rate Stratified by Difficulty Tier", pad=10)
     axes[1].grid(axis="y", alpha=0.25)
-    fig.tight_layout()
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, fontsize=9, bbox_to_anchor=(0.5, 0.99))
+    fig.tight_layout(rect=[0, 0, 1, 0.92])
     p1 = out_dir / "fig01_ablation_headline.png"
     fig.savefig(p1)
     plt.close(fig)
@@ -278,6 +279,8 @@ def generate_p2_figures(
             xytext=(8, -10),
             fontsize=8,
         )
+    max_tok = max((arms[a]["mean_total_tokens"] for a in ARM_ORDER if a in arms), default=1000.0)
+    axes[1].set_xlim(0, max_tok * 1.28)
     axes[1].set_xlabel("Mean Total Tokens per Task (Prompt + Completion)")
     axes[1].set_ylabel("Numerical Accuracy Pass Rate (%)")
     axes[1].set_ylim(0, 108)
@@ -316,22 +319,22 @@ def generate_p2_figures(
         saved.append(p3)
 
     # --- Fig 4: Domain x Arm Accuracy Heatmap ---
-    fig, ax = plt.subplots(figsize=(7.6, 4.2))
+    fig, ax = plt.subplots(figsize=(8.6, 4.7))
     mat = np.zeros((len(DOMAIN_ORDER), len(ARM_ORDER)), dtype=np.float64)
     for r, dom in enumerate(DOMAIN_ORDER):
         for c, arm in enumerate(ARM_ORDER):
             if arm in arms:
                 mat[r, c] = arms[arm]["by_domain"][dom]["accuracy_pass_rate_pct"]
-    im = ax.imshow(mat, cmap="YlGnBu", vmin=0.0, vmax=100.0)
+    im = ax.imshow(mat, cmap="YlGnBu", vmin=0.0, vmax=100.0, aspect="auto")
     ax.set_xticks(range(len(ARM_ORDER)))
-    ax.set_xticklabels(["Bare LLM", "Tool Single-Shot", "Harness + Verifier"])
+    ax.set_xticklabels(["Arm 0:\nBare LLM", "Arm 1:\nTool Single-Shot", "Arm 2:\nHarness + Verifier"], fontsize=9.5)
     ax.set_yticks(range(len(DOMAIN_ORDER)))
-    ax.set_yticklabels(["Tight-Binding", "Crystal EOS (ASE)", "Quantum Well", "Thermal PDE"])
+    ax.set_yticklabels(["Tight-Binding", "Crystal EOS (ASE)", "Quantum Well", "Thermal PDE"], fontsize=9.5)
     for r in range(len(DOMAIN_ORDER)):
         for c in range(len(ARM_ORDER)):
             val = mat[r, c]
-            ax.text(c, r, f"{val:.1f}%", ha="center", va="center", color="white" if val > 55 else "black", fontweight="bold")
-    ax.set_title("Numerical Accuracy Pass Rate (%) by Physics Domain & Arm")
+            ax.text(c, r, f"{val:.1f}%", ha="center", va="center", color="white" if val > 55 else "black", fontweight="bold", fontsize=10)
+    ax.set_title("Numerical Accuracy Pass Rate (%) by Physics Domain & Arm", pad=12)
     fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
     fig.tight_layout()
     p4 = out_dir / "fig04_domain_arm_heatmap.png"
