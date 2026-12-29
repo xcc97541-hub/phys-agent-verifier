@@ -1,0 +1,5 @@
+* text=auto
+*.sh text=lf
+*.py text=lf
+*.sql text=lf
+*.yaml text=lf

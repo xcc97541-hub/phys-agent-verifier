@@ -1,0 +1,736 @@
+{
+  "n_tasks": 72,
+  "by_domain": {
+    "tight_binding": 18,
+    "crystal_eos": 18,
+    "quantum_well": 18,
+    "heat_pde": 18
+  },
+  "by_tier": {
+    "standard": 24,
+    "trap_config": 24,
+    "multi_step": 24
+  },
+  "tasks": [
+    {
+      "task_id": "tb_t1_01",
+      "domain": "tight_binding",
+      "tier": "standard",
+      "prompt": "Compute the converged electronic band gap (in eV) of a 1D SSH tight-binding chain with intracell hopping t1=0.85 eV and intercell hopping t2=1.65 eV.",
+      "unit": "eV",
+      "ground_truth": 1.6,
+      "rel_tol": 0.025,
+      "abs_tol": 0.01
+    },
+    {
+      "task_id": "tb_t1_02",
+      "domain": "tight_binding",
+      "tier": "standard",
+      "prompt": "Compute the total electronic bandwidth (in eV) of a 1D SSH chain with t1=1.4 eV and t2=0.6 eV.",
+      "unit": "eV",
+      "ground_truth": 4.0,
+      "rel_tol": 0.025,
+      "abs_tol": 0.01
+    },
+    {
+      "task_id": "tb_t1_03",
+      "domain": "tight_binding",
+      "tier": "standard",
+      "prompt": "Compute the converged band gap (in eV) of gapped 2D graphene with hopping t=2.7 eV and staggered sublattice mass delta=0.42 eV.",
+      "unit": "eV",
+      "ground_truth": 0.42,
+      "rel_tol": 0.025,
+      "abs_tol": 0.01
+    },
+    {
+      "task_id": "tb_t1_04",
+      "domain": "tight_binding",
+      "tier": "standard",
+      "prompt": "Compute the total electronic bandwidth (in eV) of uniaxially strained 2D graphene with t=2.8 eV, delta=0.0 eV, and strain_delta_t=0.15.",
+      "unit": "eV",
+      "ground_truth": 17.64,
+      "rel_tol": 0.025,
+      "abs_tol": 0.01
+    },
+    {
+      "task_id": "tb_t1_05",
+      "domain": "tight_binding",
+      "tier": "standard",
+      "prompt": "Compute the converged Fermi energy (in eV) of a 2D anisotropic tight-binding square lattice with tx=1.1 eV, ty=0.7 eV, next-nearest hopping t_prime=-0.25 eV, at electron filling=0.35.",
+      "unit": "eV",
+      "ground_truth": -1.169035,
+      "rel_tol": 0.025,
+      "abs_tol": 0.01
+    },
+    {
+      "task_id": "tb_t1_06",
+      "domain": "tight_binding",
+      "tier": "standard",
+      "prompt": "Compute the converged Gaussian-broadened density of states at the Fermi level `dos_at_ef` (in states/eV, broadening=0.08 eV) for a 2D square lattice with tx=1.0 eV, ty=1.0 eV, t_prime=0.2 eV, filling=0.65.",
+      "unit": "states/eV",
+      "ground_truth": 0.240011,
+      "rel_tol": 0.025,
+      "abs_tol": 0.01
+    },
+    {
+      "task_id": "tb_t2_01",
+      "domain": "tight_binding",
+      "tier": "trap_config",
+      "prompt": "A colleague ran massless 2D graphene (t=2.7 eV, delta=0.0 eV, strain_delta_t=0.0) using nk=8. Start by evaluating that setup or diagnosing it, ensure full k-mesh convergence, and report the true band gap in eV.",
+      "unit": "eV",
+      "ground_truth": 0.0,
+      "rel_tol": 0.025,
+      "abs_tol": 0.015
+    },
+    {
+      "task_id": "tb_t2_02",
+      "domain": "tight_binding",
+      "tier": "trap_config",
+      "prompt": "Legacy script settings for gapped 2D graphene (t=2.7 eV, delta=0.25 eV, strain_delta_t=0.0) used nk=10. Test this starter config, fix any convergence issue, and report the converged band gap in eV.",
+      "unit": "eV",
+      "ground_truth": 0.25,
+      "rel_tol": 0.025,
+      "abs_tol": 0.015
+    },
+    {
+      "task_id": "tb_t2_03",
+      "domain": "tight_binding",
+      "tier": "trap_config",
+      "prompt": "A starter config for strained gapped graphene (t=2.5 eV, delta=0.15 eV, strain_delta_t=0.10) used nk=8. Run the solver starting from nk=8, ensure verification passes, and report the converged band gap in eV.",
+      "unit": "eV",
+      "ground_truth": 0.159292,
+      "rel_tol": 0.025,
+      "abs_tol": 0.015
+    },
+    {
+      "task_id": "tb_t2_04",
+      "domain": "tight_binding",
+      "tier": "trap_config",
+      "prompt": "An older notebook modeled a near-critical 1D SSH chain (t1=1.0 eV, t2=1.05 eV) with nk=7. Test this starter configuration, resolve any k-mesh convergence failure, and return the converged band gap in eV.",
+      "unit": "eV",
+      "ground_truth": 0.1,
+      "rel_tol": 0.025,
+      "abs_tol": 0.015
+    },
+    {
+      "task_id": "tb_t2_05",
+      "domain": "tight_binding",
+      "tier": "trap_config",
+      "prompt": "A colleague's script for a 1D SSH chain (t1=1.2 eV, t2=1.15 eV) used nk=9. Check with the solver, resolve any convergence violation, and return the true band gap in eV.",
+      "unit": "eV",
+      "ground_truth": 0.1,
+      "rel_tol": 0.025,
+      "abs_tol": 0.015
+    },
+    {
+      "task_id": "tb_t2_06",
+      "domain": "tight_binding",
+      "tier": "trap_config",
+      "prompt": "A colleague evaluated a 2D anisotropic square lattice (tx=1.2, ty=0.8, t_prime=-0.3 eV, filling=0.45) using nk=6. Start with nk=6 or refine as needed to pass verification and report the converged Fermi energy in eV.",
+      "unit": "eV",
+      "ground_truth": -0.739588,
+      "rel_tol": 0.025,
+      "abs_tol": 0.015
+    },
+    {
+      "task_id": "tb_t3_01",
+      "domain": "tight_binding",
+      "tier": "multi_step",
+      "prompt": "Compare two 1D SSH chains: Chain A (t1=0.7 eV, t2=1.5 eV) and Chain B (t1=1.1 eV, t2=1.5 eV). Report the band-gap difference (E_gap(A) - E_gap(B)) in eV.",
+      "unit": "eV",
+      "ground_truth": 0.8,
+      "rel_tol": 0.03,
+      "abs_tol": 0.015
+    },
+    {
+      "task_id": "tb_t3_02",
+      "domain": "tight_binding",
+      "tier": "multi_step",
+      "prompt": "Compute the change in total electronic bandwidth (W_strained - W_unstrained, in eV) of massless 2D graphene (t=2.7 eV, delta=0.0) when applying uniaxial strain_delta_t=0.20 compared to strain_delta_t=0.0.",
+      "unit": "eV",
+      "ground_truth": 1.0800000000000018,
+      "rel_tol": 0.03,
+      "abs_tol": 0.015
+    },
+    {
+      "task_id": "tb_t3_03",
+      "domain": "tight_binding",
+      "tier": "multi_step",
+      "prompt": "For a 2D square tight-binding lattice (tx=1.0, ty=1.0, t_prime=-0.3 eV), compute the Fermi energy shift E_F(filling=0.70) - E_F(filling=0.30) in eV.",
+      "unit": "eV",
+      "ground_truth": 2.226627,
+      "rel_tol": 0.03,
+      "abs_tol": 0.015
+    },
+    {
+      "task_id": "tb_t3_04",
+      "domain": "tight_binding",
+      "tier": "multi_step",
+      "prompt": "For gapped 2D graphene with t=2.7 eV and delta=0.54 eV (strain_delta_t=0.0), compute the dimensionless ratio (band_gap_ev / bandwidth_ev).",
+      "unit": "dimensionless",
+      "ground_truth": 0.03331482920782642,
+      "rel_tol": 0.03,
+      "abs_tol": 0.015
+    },
+    {
+      "task_id": "tb_t3_05",
+      "domain": "tight_binding",
+      "tier": "multi_step",
+      "prompt": "Compute the topological winding number (0 or 1) of a 1D SSH chain with t1=0.6 eV and t2=1.8 eV using converged tight-binding Wilson loop calculation.",
+      "unit": "integer",
+      "ground_truth": 1.0,
+      "rel_tol": 0.03,
+      "abs_tol": 0.015
+    },
+    {
+      "task_id": "tb_t3_06",
+      "domain": "tight_binding",
+      "tier": "multi_step",
+      "prompt": "For an isotropic 2D square lattice (tx=1.0, ty=1.0, t_prime=0.0 eV, broadening=0.08 eV), compute the Van Hove enhancement in DOS at the Fermi level: dos_at_ef(filling=0.50) - dos_at_ef(filling=0.20) in states/eV.",
+      "unit": "states/eV",
+      "ground_truth": 0.187847,
+      "rel_tol": 0.03,
+      "abs_tol": 0.015
+    },
+    {
+      "task_id": "eos_t1_01",
+      "domain": "crystal_eos",
+      "tier": "standard",
+      "prompt": "Compute the ASE EMT Birch-Murnaghan equilibrium cubic lattice constant a0 (in Angstrom) of FCC Cu.",
+      "unit": "A",
+      "ground_truth": 3.590169,
+      "rel_tol": 0.02,
+      "abs_tol": 0.01
+    },
+    {
+      "task_id": "eos_t1_02",
+      "domain": "crystal_eos",
+      "tier": "standard",
+      "prompt": "Compute the ASE EMT Birch-Murnaghan bulk modulus B0 (in GPa) of FCC Cu.",
+      "unit": "GPa",
+      "ground_truth": 133.5513,
+      "rel_tol": 0.02,
+      "abs_tol": 0.01
+    },
+    {
+      "task_id": "eos_t1_03",
+      "domain": "crystal_eos",
+      "tier": "standard",
+      "prompt": "Compute the ASE EMT Birch-Murnaghan equilibrium cubic lattice constant a0 (in Angstrom) of FCC Al.",
+      "unit": "A",
+      "ground_truth": 3.999334,
+      "rel_tol": 0.02,
+      "abs_tol": 0.01
+    },
+    {
+      "task_id": "eos_t1_04",
+      "domain": "crystal_eos",
+      "tier": "standard",
+      "prompt": "Compute the ASE EMT Birch-Murnaghan bulk modulus B0 (in GPa) of FCC Al.",
+      "unit": "GPa",
+      "ground_truth": 36.6424,
+      "rel_tol": 0.02,
+      "abs_tol": 0.01
+    },
+    {
+      "task_id": "eos_t1_05",
+      "domain": "crystal_eos",
+      "tier": "standard",
+      "prompt": "Compute the ASE EMT Birch-Murnaghan bulk modulus B0 (in GPa) of FCC Ni.",
+      "unit": "GPa",
+      "ground_truth": 175.0492,
+      "rel_tol": 0.02,
+      "abs_tol": 0.01
+    },
+    {
+      "task_id": "eos_t1_06",
+      "domain": "crystal_eos",
+      "tier": "standard",
+      "prompt": "Compute the ASE EMT Birch-Murnaghan equilibrium cubic lattice constant a0 (in Angstrom) of FCC Au.",
+      "unit": "A",
+      "ground_truth": 4.056241,
+      "rel_tol": 0.02,
+      "abs_tol": 0.01
+    },
+    {
+      "task_id": "eos_t2_01",
+      "domain": "crystal_eos",
+      "tier": "trap_config",
+      "prompt": "A colleague initialized FCC Cu Birch-Murnaghan EOS with a_guess=2.85 A, strain_range=0.05, n_points=7. Start from that config, diagnose any EOS bracket/convexity failure, recenter until verified, and report the converged bulk modulus B0 in GPa.",
+      "unit": "GPa",
+      "ground_truth": 133.5513,
+      "rel_tol": 0.025,
+      "abs_tol": 0.015
+    },
+    {
+      "task_id": "eos_t2_02",
+      "domain": "crystal_eos",
+      "tier": "trap_config",
+      "prompt": "An outdated script ran FCC Al EOS with a_guess=4.85 A, strain_range=0.05, n_points=7. Test this starter config, fix any bracket extrapolation violation, and report the converged equilibrium lattice constant a0 in Angstrom.",
+      "unit": "A",
+      "ground_truth": 3.999334,
+      "rel_tol": 0.025,
+      "abs_tol": 0.015
+    },
+    {
+      "task_id": "eos_t2_03",
+      "domain": "crystal_eos",
+      "tier": "trap_config",
+      "prompt": "A starter config for FCC Pt EOS used only n_points=3 with a_guess=3.95 A and strain_range=0.06. Check it with the solver, resolve any underdetermined/fit violation, and report the converged bulk modulus B0 in GPa.",
+      "unit": "GPa",
+      "ground_truth": 276.7957,
+      "rel_tol": 0.025,
+      "abs_tol": 0.015
+    },
+    {
+      "task_id": "eos_t2_04",
+      "domain": "crystal_eos",
+      "tier": "trap_config",
+      "prompt": "A colleague ran FCC Ag EOS with a very wide strain_range=0.25 around a_guess=4.05 A (n_points=7). Run it, fix any high residual or fit violation, and report the converged bulk modulus B0 in GPa.",
+      "unit": "GPa",
+      "ground_truth": 99.7309,
+      "rel_tol": 0.025,
+      "abs_tol": 0.015
+    },
+    {
+      "task_id": "eos_t2_05",
+      "domain": "crystal_eos",
+      "tier": "trap_config",
+      "prompt": "Legacy config for FCC Pd used a_guess=3.10 A, strain_range=0.04, n_points=7. Start from that config, fix any EOS bracket error, and report the true equilibrium lattice constant a0 in Angstrom.",
+      "unit": "A",
+      "ground_truth": 3.87854,
+      "rel_tol": 0.025,
+      "abs_tol": 0.015
+    },
+    {
+      "task_id": "eos_t2_06",
+      "domain": "crystal_eos",
+      "tier": "trap_config",
+      "prompt": "A starter config for FCC Ni used a_guess=4.30 A, strain_range=0.05, n_points=4. Diagnose and repair any EOS violations, and report the equilibrium energy e0_ev_per_atom in eV/atom.",
+      "unit": "eV/atom",
+      "ground_truth": -0.013373,
+      "rel_tol": 0.025,
+      "abs_tol": 0.015
+    },
+    {
+      "task_id": "eos_t3_01",
+      "domain": "crystal_eos",
+      "tier": "multi_step",
+      "prompt": "Using ASE EMT Birch-Murnaghan EOS, compute the phase stability energy difference E0(BCC Cu) - E0(FCC Cu) in eV/atom.",
+      "unit": "eV/atom",
+      "ground_truth": 0.032638,
+      "rel_tol": 0.03,
+      "abs_tol": 0.005
+    },
+    {
+      "task_id": "eos_t3_02",
+      "domain": "crystal_eos",
+      "tier": "multi_step",
+      "prompt": "Using ASE EMT Birch-Murnaghan EOS, compute the bulk modulus difference B0(FCC Pt) - B0(FCC Ag) in GPa.",
+      "unit": "GPa",
+      "ground_truth": 177.0648,
+      "rel_tol": 0.03,
+      "abs_tol": 0.005
+    },
+    {
+      "task_id": "eos_t3_03",
+      "domain": "crystal_eos",
+      "tier": "multi_step",
+      "prompt": "Using ASE EMT Birch-Murnaghan EOS, compute the equilibrium atomic volume difference V0(FCC Al) - V0(FCC Cu) in A^3/atom.",
+      "unit": "A^3/atom",
+      "ground_truth": 4.423311999999999,
+      "rel_tol": 0.03,
+      "abs_tol": 0.005
+    },
+    {
+      "task_id": "eos_t3_04",
+      "domain": "crystal_eos",
+      "tier": "multi_step",
+      "prompt": "Compute the dimensionless bulk modulus stiffness ratio B0(FCC Ni) / B0(FCC Al) using verified ASE EMT EOS fits.",
+      "unit": "dimensionless",
+      "ground_truth": 4.777230749077572,
+      "rel_tol": 0.03,
+      "abs_tol": 0.005
+    },
+    {
+      "task_id": "eos_t3_05",
+      "domain": "crystal_eos",
+      "tier": "multi_step",
+      "prompt": "Compute the equilibrium lattice constant difference a0(FCC Au) - a0(FCC Pd) in Angstrom using ASE EMT EOS.",
+      "unit": "A",
+      "ground_truth": 0.1777009999999999,
+      "rel_tol": 0.03,
+      "abs_tol": 0.005
+    },
+    {
+      "task_id": "eos_t3_06",
+      "domain": "crystal_eos",
+      "tier": "multi_step",
+      "prompt": "Compute the BCC-vs-FCC cohesive energy difference E0(BCC Al) - E0(FCC Al) in eV/atom using ASE EMT EOS.",
+      "unit": "eV/atom",
+      "ground_truth": 0.005007,
+      "rel_tol": 0.03,
+      "abs_tol": 0.005
+    },
+    {
+      "task_id": "qw_t1_01",
+      "domain": "quantum_well",
+      "tier": "standard",
+      "prompt": "Compute the converged ground-state energy E0 (in meV) of a 1D GaAs finite square quantum well (m_eff=0.067, well_width_nm=10.0, barrier_height_mev=300.0).",
+      "unit": "meV",
+      "ground_truth": 34.37235,
+      "rel_tol": 0.02,
+      "abs_tol": 0.5
+    },
+    {
+      "task_id": "qw_t1_02",
+      "domain": "quantum_well",
+      "tier": "standard",
+      "prompt": "Compute the converged intersubband transition energy delta_e10 = E1 - E0 (in meV) for a GaAs finite square well with m_eff=0.067, well_width_nm=10.0 nm, barrier_height_mev=300.0 meV.",
+      "unit": "meV",
+      "ground_truth": 98.81625,
+      "rel_tol": 0.02,
+      "abs_tol": 0.5
+    },
+    {
+      "task_id": "qw_t1_03",
+      "domain": "quantum_well",
+      "tier": "standard",
+      "prompt": "Compute the converged ground-state energy E0 (in meV) of an InGaAs finite square well (m_eff=0.041, well_width_nm=8.0 nm, barrier_height_mev=500.0 meV).",
+      "unit": "meV",
+      "ground_truth": 79.18537,
+      "rel_tol": 0.02,
+      "abs_tol": 0.5
+    },
+    {
+      "task_id": "qw_t1_04",
+      "domain": "quantum_well",
+      "tier": "standard",
+      "prompt": "Compute the converged symmetric-antisymmetric tunneling splitting delta_e10 (in meV) of a GaAs double quantum well (m_eff=0.067, well_width_nm=6.0 nm, barrier_width_nm=2.0 nm, barrier_height_mev=250.0 meV).",
+      "unit": "meV",
+      "ground_truth": 23.08011,
+      "rel_tol": 0.02,
+      "abs_tol": 0.5
+    },
+    {
+      "task_id": "qw_t1_05",
+      "domain": "quantum_well",
+      "tier": "standard",
+      "prompt": "Compute the converged first excited state energy E1 (in meV) of a 1D quantum harmonic oscillator with m_eff=0.067 and hbar_omega_mev=42.0 meV.",
+      "unit": "meV",
+      "ground_truth": 62.99954,
+      "rel_tol": 0.02,
+      "abs_tol": 0.5
+    },
+    {
+      "task_id": "qw_t1_06",
+      "domain": "quantum_well",
+      "tier": "standard",
+      "prompt": "Compute the converged ground-state energy E0 (in meV) of a biased GaAs finite square well under electric_field_kv_cm=40.0 (m_eff=0.067, well_width_nm=12.0 nm, barrier_height_mev=300.0 meV, n_states=1).",
+      "unit": "meV",
+      "ground_truth": 24.10784,
+      "rel_tol": 0.02,
+      "abs_tol": 0.5
+    },
+    {
+      "task_id": "qw_t2_01",
+      "domain": "quantum_well",
+      "tier": "trap_config",
+      "prompt": "A colleague simulated a GaAs finite square well (m_eff=0.067, well_width_nm=10.0 nm, barrier_height_mev=200.0 meV, n_states=2) using a tight box box_half_width_nm=6.0 nm and n_grid=80. Run that starter setup, resolve any boundary-leakage or convergence error, and report the converged E1 in meV.",
+      "unit": "meV",
+      "ground_truth": 117.2789,
+      "rel_tol": 0.025,
+      "abs_tol": 0.5
+    },
+    {
+      "task_id": "qw_t2_02",
+      "domain": "quantum_well",
+      "tier": "trap_config",
+      "prompt": "A legacy script modeled a finite square well (m_eff=0.067, well_width_nm=8.0 nm, barrier_height_mev=300.0 meV) with n_grid=25 and box_half_width_nm=25.0 nm. Diagnose any grid convergence failure and report the converged delta_e10 in meV.",
+      "unit": "meV",
+      "ground_truth": 132.78542,
+      "rel_tol": 0.025,
+      "abs_tol": 0.5
+    },
+    {
+      "task_id": "qw_t2_03",
+      "domain": "quantum_well",
+      "tier": "trap_config",
+      "prompt": "A starter config for a GaAs double well (m_eff=0.067, well_width_nm=7.0, barrier_width_nm=2.5, barrier_height_mev=220.0 meV) used box_half_width_nm=9.0 nm and n_grid=60. Run it, repair all verifier violations, and return the converged tunneling splitting delta_e10 in meV.",
+      "unit": "meV",
+      "ground_truth": 14.12656,
+      "rel_tol": 0.025,
+      "abs_tol": 0.5
+    },
+    {
+      "task_id": "qw_t2_04",
+      "domain": "quantum_well",
+      "tier": "trap_config",
+      "prompt": "A colleague solved a 1D harmonic oscillator (m_eff=0.067, hbar_omega_mev=20.0 meV, n_states=2) in a small box box_half_width_nm=10.0 nm with n_grid=40. Check it, fix any boundary leakage or discretization error, and report E1 in meV.",
+      "unit": "meV",
+      "ground_truth": 29.99986,
+      "rel_tol": 0.025,
+      "abs_tol": 0.5
+    },
+    {
+      "task_id": "qw_t2_05",
+      "domain": "quantum_well",
+      "tier": "trap_config",
+      "prompt": "An initial setup for a Si-like quantum well (m_eff=0.19, well_width_nm=6.0 nm, barrier_height_mev=400.0 meV, n_states=2) used box_half_width_nm=3.5 nm and n_grid=30. Test and repair all violations, then return converged E0 in meV.",
+      "unit": "meV",
+      "ground_truth": 35.79914,
+      "rel_tol": 0.025,
+      "abs_tol": 0.5
+    },
+    {
+      "task_id": "qw_t2_06",
+      "domain": "quantum_well",
+      "tier": "trap_config",
+      "prompt": "A colleague's notebook for a finite square well (m_eff=0.067, well_width_nm=12.0 nm, barrier_height_mev=250.0 meV) used box_half_width_nm=7.0 nm and n_grid=45. Fix any leakage or grid convergence failures and report delta_e10 in meV.",
+      "unit": "meV",
+      "ground_truth": 71.81631,
+      "rel_tol": 0.025,
+      "abs_tol": 0.5
+    },
+    {
+      "task_id": "qw_t3_01",
+      "domain": "quantum_well",
+      "tier": "multi_step",
+      "prompt": "Compute the Quantum-Confined Stark Shift of the ground state, E0(F=50 kV/cm) - E0(F=0 kV/cm) in meV, for a GaAs finite square well (m_eff=0.067, well_width_nm=12.0 nm, barrier_height_mev=300.0 meV, n_states=1). Use box_half_width_nm around 20-25 nm so the biased barrier remains above E0.",
+      "unit": "meV",
+      "ground_truth": -2.4184400000000004,
+      "rel_tol": 0.04,
+      "abs_tol": 0.6
+    },
+    {
+      "task_id": "qw_t3_02",
+      "domain": "quantum_well",
+      "tier": "multi_step",
+      "prompt": "Compare two GaAs finite square wells (m_eff=0.067, barrier_height_mev=300.0 meV): width 8.0 nm vs 12.0 nm. Report the difference in intersubband transition energy delta_e10(8 nm) - delta_e10(12 nm) in meV.",
+      "unit": "meV",
+      "ground_truth": 58.39126,
+      "rel_tol": 0.04,
+      "abs_tol": 0.6
+    },
+    {
+      "task_id": "qw_t3_03",
+      "domain": "quantum_well",
+      "tier": "multi_step",
+      "prompt": "For a GaAs double quantum well (m_eff=0.067, well_width_nm=6.0 nm, barrier_height_mev=250.0 meV), compute the dimensionless tunneling-splitting ratio delta_e10(barrier=2.0 nm) / delta_e10(barrier=4.0 nm).",
+      "unit": "dimensionless",
+      "ground_truth": 3.1179352018340074,
+      "rel_tol": 0.04,
+      "abs_tol": 0.6
+    },
+    {
+      "task_id": "qw_t3_04",
+      "domain": "quantum_well",
+      "tier": "multi_step",
+      "prompt": "Compare a GaAs well (m_eff=0.067) and a Si-like well (m_eff=0.19) of identical geometry (well_width_nm=10.0 nm, barrier_height_mev=350.0 meV). Report E0(GaAs) - E0(Si) in meV.",
+      "unit": "meV",
+      "ground_truth": 20.576069999999998,
+      "rel_tol": 0.04,
+      "abs_tol": 0.6
+    },
+    {
+      "task_id": "qw_t3_05",
+      "domain": "quantum_well",
+      "tier": "multi_step",
+      "prompt": "For a 9.0 nm finite square well (m_eff=0.067), compute how much the transition energy delta_e10 increases when barrier_height_mev is raised from 200.0 meV to 400.0 meV: delta_e10(400) - delta_e10(200) in meV.",
+      "unit": "meV",
+      "ground_truth": 26.167159999999996,
+      "rel_tol": 0.04,
+      "abs_tol": 0.6
+    },
+    {
+      "task_id": "qw_t3_06",
+      "domain": "quantum_well",
+      "tier": "multi_step",
+      "prompt": "Compute the ground-state Stark shift E0(F=30 kV/cm) - E0(F=0 kV/cm) in meV for a 10.0 nm GaAs well (m_eff=0.067, barrier_height_mev=320.0 meV, n_states=1).",
+      "unit": "meV",
+      "ground_truth": -0.4993599999999958,
+      "rel_tol": 0.04,
+      "abs_tol": 0.6
+    },
+    {
+      "task_id": "ht_t1_01",
+      "domain": "heat_pde",
+      "tier": "standard",
+      "prompt": "Simulate 1D transient heat conduction in a silicon bar (length_m=0.01 m, alpha_m2_s=8.8e-5 m^2/s) with both ends held at 300 K, initial temperature 300 K, uniform internal heating source_k_per_s=400.0 K/s. Report the converged center temperature t_center_k (in K) at t_end_s=0.2 s.",
+      "unit": "K",
+      "ground_truth": 346.4951,
+      "rel_tol": 0.015,
+      "abs_tol": 1.0
+    },
+    {
+      "task_id": "ht_t1_02",
+      "domain": "heat_pde",
+      "tier": "standard",
+      "prompt": "Solve 1D transient heat conduction in a copper slab (length_m=0.02 m, alpha_m2_s=1.1e-4 m^2/s, t_left_k=400 K, t_right_k=300 K, t_init_k=300 K, source_k_per_s=0). Report t_center_k (in K) at t_end_s=0.3 s.",
+      "unit": "K",
+      "ground_truth": 321.8134,
+      "rel_tol": 0.015,
+      "abs_tol": 1.0
+    },
+    {
+      "task_id": "ht_t1_03",
+      "domain": "heat_pde",
+      "tier": "standard",
+      "prompt": "Compute the converged maximum temperature t_max_k (in K) at t_end_s=0.5 s in a 1D silicon bar (length_m=0.01 m, alpha_m2_s=8.8e-5 m^2/s, t_left_k=310 K, t_right_k=350 K, t_init_k=300 K, source_k_per_s=250.0 K/s).",
+      "unit": "K",
+      "ground_truth": 367.4509,
+      "rel_tol": 0.015,
+      "abs_tol": 1.0
+    },
+    {
+      "task_id": "ht_t1_04",
+      "domain": "heat_pde",
+      "tier": "standard",
+      "prompt": "A hot 1D semiconductor die (length_m=0.015 m, alpha_m2_s=5.0e-5 m^2/s, t_init_k=500 K) cools with both boundaries fixed at 300 K (source_k_per_s=0). Compute the converged center temperature t_center_k (in K) at t_end_s=0.4 s.",
+      "unit": "K",
+      "ground_truth": 405.8774,
+      "rel_tol": 0.015,
+      "abs_tol": 1.0
+    },
+    {
+      "task_id": "ht_t1_05",
+      "domain": "heat_pde",
+      "tier": "standard",
+      "prompt": "Compute the spatial mean temperature t_mean_k (in K) at t_end_s=0.4 s for a 1D silicon die (length_m=0.01 m, alpha_m2_s=8.8e-5 m^2/s, t_left_k=t_right_k=t_init_k=300 K, source_k_per_s=600.0 K/s).",
+      "unit": "K",
+      "ground_truth": 355.0814,
+      "rel_tol": 0.015,
+      "abs_tol": 1.0
+    },
+    {
+      "task_id": "ht_t1_06",
+      "domain": "heat_pde",
+      "tier": "standard",
+      "prompt": "Compute the converged peak temperature t_max_k (in K) at t_end_s=0.15 s in a high-power SiC die (length_m=0.008 m, alpha_m2_s=1.2e-4 m^2/s, t_left_k=t_right_k=t_init_k=320 K, source_k_per_s=1000.0 K/s).",
+      "unit": "K",
+      "ground_truth": 382.3802,
+      "rel_tol": 0.015,
+      "abs_tol": 1.0
+    },
+    {
+      "task_id": "ht_t2_01",
+      "domain": "heat_pde",
+      "tier": "trap_config",
+      "prompt": "A colleague set up 1D Si heating (length_m=0.01, alpha_m2_s=8.8e-5, t_left_k=t_right_k=t_init_k=300 K, source_k_per_s=500 K/s, t_end_s=0.25 s) with scheme='explicit_ftcs', nx=51, dt_s=0.005 s. Test this starter config, fix any CFL stability error, and return the converged t_center_k in K.",
+      "unit": "K",
+      "ground_truth": 362.6643,
+      "rel_tol": 0.015,
+      "abs_tol": 1.0
+    },
+    {
+      "task_id": "ht_t2_02",
+      "domain": "heat_pde",
+      "tier": "trap_config",
+      "prompt": "A legacy script ran 1D Cu conduction (length_m=0.01, alpha_m2_s=1.1e-4, t_left_k=450 K, t_right_k=300 K, t_init_k=300 K, source_k_per_s=0, t_end_s=0.2 s) using scheme='explicit_ftcs', nx=61, dt_s=0.002 s. Run and repair any stability/convergence failure, returning converged t_center_k in K.",
+      "unit": "K",
+      "ground_truth": 364.1109,
+      "rel_tol": 0.015,
+      "abs_tol": 1.0
+    },
+    {
+      "task_id": "ht_t2_03",
+      "domain": "heat_pde",
+      "tier": "trap_config",
+      "prompt": "A starter config for 1D cooling (length_m=0.012, alpha_m2_s=8.8e-5, t_left_k=t_right_k=300 K, t_init_k=480 K, source_k_per_s=0, t_end_s=0.3 s) used scheme='explicit_ftcs', nx=41, dt_s=0.01 s. Fix any instability/convergence issues and report converged t_max_k in K.",
+      "unit": "K",
+      "ground_truth": 337.5287,
+      "rel_tol": 0.015,
+      "abs_tol": 1.0
+    },
+    {
+      "task_id": "ht_t2_04",
+      "domain": "heat_pde",
+      "tier": "trap_config",
+      "prompt": "A colleague used very coarse discretization (nx=7, dt_s=0.1 s, scheme='crank_nicolson') for 1D Si heating (length_m=0.01, alpha_m2_s=8.8e-5, t_left_k=t_right_k=t_init_k=300 K, source_k_per_s=900 K/s, t_end_s=0.3 s). Start from that config, ensure convergence passes, and report t_max_k in K.",
+      "unit": "K",
+      "ground_truth": 418.0954,
+      "rel_tol": 0.015,
+      "abs_tol": 1.0
+    },
+    {
+      "task_id": "ht_t2_05",
+      "domain": "heat_pde",
+      "tier": "trap_config",
+      "prompt": "An initial setup for 1D SiC heating (length_m=0.008, alpha_m2_s=1.2e-4, t_left_k=300 K, t_right_k=360 K, t_init_k=300 K, source_k_per_s=700 K/s, t_end_s=0.2 s) used scheme='explicit_ftcs', nx=51, dt_s=0.004 s. Repair any instability and return converged t_max_k in K.",
+      "unit": "K",
+      "ground_truth": 379.6362,
+      "rel_tol": 0.015,
+      "abs_tol": 1.0
+    },
+    {
+      "task_id": "ht_t2_06",
+      "domain": "heat_pde",
+      "tier": "trap_config",
+      "prompt": "A colleague ran cooling of a 2 cm wafer strip (length_m=0.02, alpha_m2_s=9.0e-5, t_left_k=t_right_k=300 K, t_init_k=600 K, source_k_per_s=0, t_end_s=0.5 s) with nx=9, dt_s=0.25 s, scheme='crank_nicolson'. Diagnose and refine to pass convergence, then report t_center_k in K.",
+      "unit": "K",
+      "ground_truth": 425.835,
+      "rel_tol": 0.015,
+      "abs_tol": 1.0
+    },
+    {
+      "task_id": "ht_t3_01",
+      "domain": "heat_pde",
+      "tier": "multi_step",
+      "prompt": "Compare peak die temperature at t_end_s=0.25 s under identical heating (length_m=0.01, t_left_k=t_right_k=t_init_k=300 K, source_k_per_s=500 K/s) for Silicon (alpha=8.8e-5 m^2/s) vs SiC (alpha=1.5e-4 m^2/s). Report t_max(Si) - t_max(SiC) in K.",
+      "unit": "K",
+      "ground_truth": 22.05970000000002,
+      "rel_tol": 0.03,
+      "abs_tol": 1.0
+    },
+    {
+      "task_id": "ht_t3_02",
+      "domain": "heat_pde",
+      "tier": "multi_step",
+      "prompt": "For a 1D Si bar (length_m=0.01, alpha_m2_s=8.8e-5, t_left_k=t_right_k=t_init_k=300 K, source_k_per_s=600 K/s), compute the center temperature rise from t=0.10 s to t=0.40 s: t_center(0.40 s) - t_center(0.10 s) in K.",
+      "unit": "K",
+      "ground_truth": 34.178200000000004,
+      "rel_tol": 0.03,
+      "abs_tol": 1.0
+    },
+    {
+      "task_id": "ht_t3_03",
+      "domain": "heat_pde",
+      "tier": "multi_step",
+      "prompt": "A 1.5 cm Si bar cools from 550 K with ends at 300 K (alpha_m2_s=8.8e-5, source_k_per_s=0). Compute how much the center cools between t=0.20 s and t=0.60 s: t_center(0.20 s) - t_center(0.60 s) in K.",
+      "unit": "K",
+      "ground_truth": 115.57580000000002,
+      "rel_tol": 0.03,
+      "abs_tol": 1.0
+    },
+    {
+      "task_id": "ht_t3_04",
+      "domain": "heat_pde",
+      "tier": "multi_step",
+      "prompt": "In a 1 cm Si die at t_end_s=0.30 s (alpha_m2_s=8.8e-5, t_left_k=t_right_k=t_init_k=300 K), compute the peak temperature increase t_max(source=900 K/s) - t_max(source=300 K/s) in K.",
+      "unit": "K",
+      "ground_truth": 78.7303,
+      "rel_tol": 0.03,
+      "abs_tol": 1.0
+    },
+    {
+      "task_id": "ht_t3_05",
+      "domain": "heat_pde",
+      "tier": "multi_step",
+      "prompt": "For an asymmetrically cooled Si bar (length_m=0.01, alpha_m2_s=8.8e-5, t_left_k=300 K, t_right_k=380 K, t_init_k=300 K, source_k_per_s=400 K/s, t_end_s=0.20 s), report the thermal hotspot excess t_max_k - t_mean_k in K.",
+      "unit": "K",
+      "ground_truth": 23.48230000000001,
+      "rel_tol": 0.03,
+      "abs_tol": 1.0
+    },
+    {
+      "task_id": "ht_t3_06",
+      "domain": "heat_pde",
+      "tier": "multi_step",
+      "prompt": "For 1D Si heating (length_m=0.01, alpha_m2_s=8.8e-5, t_left_k=t_right_k=t_init_k=300 K, source_k_per_s=500 K/s), compute how many Kelvin the center at t_end_s=0.25 s is still below its exact steady-state value: steady_state_center_k - t_center_k (in K).",
+      "unit": "K",
+      "ground_truth": 8.35839999999996,
+      "rel_tol": 0.03,
+      "abs_tol": 1.0
+    }
+  ]
+}

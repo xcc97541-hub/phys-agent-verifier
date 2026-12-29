@@ -1,0 +1,23 @@
+model:
+  hf_model_id: "Qwen/Qwen2.5-7B-Instruct"
+  dtype: "bfloat16"
+  max_new_tokens: 512
+  do_sample: false
+  seed: 42
+
+harness:
+  max_retries: 3
+  sqlite_path: "runs/agent_eval.sqlite"
+  arms:
+    - "bare_llm"
+    - "tool_single_shot"
+    - "tool_verifier_loop"
+
+benchmark:
+  seed: 42
+  n_tasks: 72
+  rel_tol_default: 0.02
+
+outputs:
+  metrics_dir: "reports/metrics"
+  figures_dir: "reports/figures"

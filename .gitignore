@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local SQLite run DBs (reproducible via scripts)
+/runs/
+*.db
+*.sqlite
+*.sqlite3
+*.wal
+*.shm
+
+# HF / Torch caches
+.cache/
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
