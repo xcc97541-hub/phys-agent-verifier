@@ -65,19 +65,50 @@ class TransformersLocalLLMClient(BaseLLMClient):
             "float32": torch.float32,
         }
         torch_dtype = dtype_map.get(dtype, torch.bfloat16)
-        if not torch.cuda.is_available():
-            torch_dtype = torch.float32
-
-        print(f"[LLM] Loading tokenizer & model '{model_id}' ({torch_dtype}) ...", flush=True)
-        self.tokenizer = AutoTokenizer.from_pretrained(model_id)
-        self.model = AutoModelForCausalLM.from_pretrained(
-            model_id,
-            torch_dtype=torch_dtype,
-            device_map="auto",
+        vram_gb = (
+            torch.cuda.get_device_properties(0).total_memory / (1024**3)
+            if torch.cuda.is_available()
+            else 0.0
         )
+        gpu_name = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU"
+        self.hardware_info = {"gpu_name": gpu_name, "vram_gb": round(vram_gb, 2)}
+
+        print(f"[LLM] Loading '{model_id}' on {gpu_name} ({vram_gb:.1f} GB VRAM) ...", flush=True)
+        self.tokenizer = AutoTokenizer.from_pretrained(model_id)
+
+        if torch.cuda.is_available() and vram_gb < 19.5:
+            from transformers import BitsAndBytesConfig
+
+            compute_dt = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+            quant_cfg = BitsAndBytesConfig(
+                load_in_4bit=True,
+                bnb_4bit_quant_type="nf4",
+                bnb_4bit_use_double_quant=True,
+                bnb_4bit_compute_dtype=compute_dt,
+            )
+            self.hardware_info["effective_precision"] = f"nf4_4bit({compute_dt})"
+            self.model = AutoModelForCausalLM.from_pretrained(
+                model_id,
+                quantization_config=quant_cfg,
+                device_map="auto",
+            )
+        else:
+            if not torch.cuda.is_available():
+                torch_dtype = torch.float32
+            elif torch_dtype == torch.bfloat16 and not torch.cuda.is_bf16_supported():
+                torch_dtype = torch.float16
+            self.hardware_info["effective_precision"] = str(torch_dtype)
+            self.model = AutoModelForCausalLM.from_pretrained(
+                model_id,
+                dtype=torch_dtype,
+                device_map="auto",
+            )
         self.model.eval()
         self._torch = torch
-        print(f"[LLM] Loaded '{model_id}' successfully.", flush=True)
+        print(
+            f"[LLM] Loaded '{model_id}' ({self.hardware_info['effective_precision']}) successfully.",
+            flush=True,
+        )
 
     def chat(self, messages: list[dict[str, str]], max_new_tokens: int = 512) -> LLMResponse:
         torch = self._torch

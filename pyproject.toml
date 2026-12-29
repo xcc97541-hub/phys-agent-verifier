@@ -23,6 +23,7 @@ llm = [
     "torch>=2.2",
     "transformers>=4.45",
     "accelerate>=0.34",
+    "bitsandbytes>=0.43",
 ]
 dev = [
     "pytest>=8.0",

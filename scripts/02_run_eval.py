@@ -81,6 +81,7 @@ def main() -> None:
     all_episodes = store.fetch_episodes(args.run_id)
     summary = summarize_ablation_run(all_episodes, model_id=model_cfg["hf_model_id"])
     summary["run_id"] = args.run_id
+    summary["hardware"] = getattr(llm, "hardware_info", {})
     summary["total_wall_seconds"] = round(total_sec, 2)
 
     metrics_dir = Path(out_cfg["metrics_dir"])
